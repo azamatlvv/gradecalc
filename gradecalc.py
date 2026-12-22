@@ -20,7 +20,8 @@ def needed_score(current, weight, target):
         raise ValueError("weight must be greater than 0")
     share = weight / 100
     score = (target - current * (1 - share)) / share
-    return max(0.0, round(score, 2))
+    # Round UP so the reported score is always enough; round(..., 6) removes float noise.
+    return max(0.0, math.ceil(round(score * 100, 6)) / 100)
 
 
 def main(argv=None):
