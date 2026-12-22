@@ -28,3 +28,13 @@ def test_bad_input_raises(args):
 def test_command_line_output(capsys):
     main(["80", "20", "82"])
     assert capsys.readouterr().out == "You need 90.00 on the final.\n"
+
+
+def test_rounds_up_so_score_is_enough():
+    # regression: 86.001 needs 100.0033..., which was rounded down to "reachable" 100
+    assert needed_score(80, 30, 86.001) == 100.01
+
+
+def test_unreachable_message(capsys):
+    main(["50", "20", "90"])
+    assert capsys.readouterr().out == "Not reachable: you would need 250.00 on the final.\n"
